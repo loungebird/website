@@ -22,7 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.claude
+/.claude/*
+!/.claude/settings.json
+!/.claude/hooks/
+/.claude/hooks/*
+!/.claude/hooks/worktree-setup.mjs
+
+# Local worktree port and temporary writes
+/.port
+/.port.tmp-*
 
 # Environment files
 .env

@@ -1,0 +1,10 @@
+version = 1
+name = "Loungebird Website"
+
+[setup]
+script = "bash scripts/setup-worktree.sh"
+
+[[actions]]
+name = "Run Website"
+icon = "run"
+command = "pnpm dev"

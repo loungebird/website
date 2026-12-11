@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/worktree-setup.mjs"],
+            "timeout": 600,
+            "statusMessage": "Setting up website worktree…"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "EnterWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/worktree-setup.mjs"],
+            "timeout": 600,
+            "statusMessage": "Setting up website worktree…"
+          }
+        ]
+      }
+    ]
+  }
+}
