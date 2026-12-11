@@ -37,11 +37,15 @@ export default function Privacy() {
             Autopilot uses your lounge and travel preferences to suggest lounges.
           </p>
           <p>
-            Our analytics provider receives app usage events, selected airline programme, tier and
-            cabin preferences, and a generated analytics identifier. Analytics can also include an
-            approximate region derived from the connection. On supported devices, our diagnostics
-            provider receives crash reports and performance data. We use this information to
-            understand feature use and fix problems.
+            Our analytics provider receives app usage events and selected airline programme, tier
+            and cabin preferences. The app groups these records under a randomly generated
+            identifier and omits your name and email address. Analytics can also include an
+            approximate region derived from the connection. We use this data to understand how
+            people use the app.
+          </p>
+          <p>
+            On supported devices, our diagnostics provider receives crash reports and performance
+            data. We use this information to fix problems.
           </p>
 
           <h2>Loungebird MCP Server</h2>
