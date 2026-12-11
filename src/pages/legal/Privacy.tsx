@@ -27,21 +27,22 @@ export default function Privacy() {
         transition={{ duration: 0.6, delay: 0.2 }}
       >
         <div className={styles.container}>
-          <h2>Loungebird in ChatGPT</h2>
+          <h2>Loungebird MCP Server</h2>
           <p>
-            You can use Loungebird in ChatGPT without a Loungebird account. When ChatGPT calls a
-            Loungebird tool, it sends lookup details such as an airport code, a lounge ID, or a date
-            and time. We process these details as part of the request to look up lounge information
-            and return it to ChatGPT. Operational logs are the records we keep for this integration.
+            Loungebird’s Model Context Protocol (MCP) server works with compatible clients such as
+            ChatGPT and Claude. You can connect without a Loungebird account. When your client calls
+            a Loungebird tool, it sends lookup details such as an airport code, a lounge ID, or a date
+            and time. We use these details to look up lounge information and return it to your client.
+            Operational logs are the records we keep for these requests.
           </p>
           <p>
             Our hosting provider records technical request logs, which can include the connecting IP
             address, request time, and path. We use these logs to operate the service, diagnose
             problems, and prevent abuse. These logs have a 30-day retention window.
           </p>
-          <p>You can disconnect Loungebird at any time in your ChatGPT settings.</p>
+          <p>You can stop future requests by removing Loungebird from your MCP client.</p>
 
-          <h2>Apple App</h2>
+          <h2>Loungebird App</h2>
           <p>
             The app sends usage statistics, such as which features are used, to our analytics
             provider. It also sends crash reports and performance diagnostics on supported devices
