@@ -51,6 +51,20 @@ pnpm build
 pnpm preview
 ```
 
+### Agent Worktrees
+
+Worktree setup uses Bash, Git, and the Node.js prerequisites above. It uses `lockf` on macOS and `flock` on Linux or WSL.
+
+- **Codex desktop.** Choose **Worktree** and the **Loungebird Website** local environment. Use the **Run Website** action or run `pnpm dev` in the worktree.
+- **Claude Code and Desktop.** Start a worktree session, for example with `claude --worktree my-task`, or use `EnterWorktree` in an existing session. The project hooks run setup. In Desktop, select **Loungebird Website** to preview the site.
+- **Manual Git worktree.** From the primary checkout, run `git worktree add -b feature/my-task ../Loungebird-Website-my-task main`, then change into that directory, run `bash scripts/setup-worktree.sh`, and run `pnpm dev`.
+
+Setup installs the frozen lockfile in each checkout. If pnpm is missing or older than 12, setup bootstraps the version pinned in `package.json` using npm. Optional local Vite inputs listed in `.worktreeinclude` are copied without overwriting existing files. Setup can be rerun after switching branches or changing dependencies.
+
+Each linked worktree reserves a stable port from 5200–5499 in its ignored `.port` file. Both `pnpm dev` and `pnpm preview` use the assigned port at `127.0.0.1`. To run both together, pass `--port` to one of them. The primary checkout uses Vite's normal defaults, starting at 5173 for development and 4173 for production preview.
+
+If another process takes your worktree's port, stop the worktree's server if running, remove `.port`, and rerun `bash scripts/setup-worktree.sh`. This also refreshes the ignored Claude Desktop launch configuration. Stop the server before removing a worktree so its port can be reused.
+
 ## Deployment
 
 ### Vercel
