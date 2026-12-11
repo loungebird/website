@@ -118,6 +118,12 @@ export default function Privacy() {
             Loungebird is intended for a general audience. If you believe a child under 13 has sent
             us personal information, please contact us so we can address it.
           </p>
+
+          <h2>Future Changes</h2>
+          <p>
+            We may update this policy as Loungebird changes. The latest version will be available on
+            this page.
+          </p>
         </div>
       </motion.div>
     </div>
