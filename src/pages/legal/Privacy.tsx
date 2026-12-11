@@ -30,10 +30,10 @@ export default function Privacy() {
           <h2>Loungebird MCP Server</h2>
           <p>
             Loungebird’s Model Context Protocol (MCP) server works with compatible clients such as
-            ChatGPT and Claude. You can connect without a Loungebird account. When your client calls
-            a Loungebird tool, it sends lookup details such as an airport code, a lounge ID, or a date
-            and time. We use these details to look up lounge information and return it to your client.
-            Operational logs are the records we keep for these requests.
+            ChatGPT and Claude. When your client calls a Loungebird tool, it sends lookup details
+            such as an airport code, a lounge ID, or a date and time. We use these details to look up
+            lounge information and return it to your client. Operational logs are the records we
+            keep for these requests.
           </p>
           <p>
             Our hosting provider records technical request logs, which can include the connecting IP
