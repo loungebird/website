@@ -39,9 +39,8 @@ export default function Privacy() {
           <p>
             Our analytics provider receives app usage events and selected airline programme, tier
             and cabin preferences. The app groups these records under a randomly generated
-            identifier and omits your name and email address. Analytics can also include an
-            approximate region derived from the connection. We use this data to understand how
-            people use the app.
+            identifier. Analytics can also include an approximate region derived from the
+            connection. We use this data to understand how people use the app.
           </p>
           <p>
             On supported devices, our diagnostics provider receives crash reports and performance
