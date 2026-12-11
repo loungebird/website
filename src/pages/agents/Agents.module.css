@@ -1,0 +1,202 @@
+.page {
+  background: var(--color-background);
+}
+
+.hero {
+  padding: calc(var(--header-height) + var(--space-3xl)) 0 var(--space-4xl);
+  background: var(--gradient-sky);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3xl);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, var(--font-size-6xl));
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 46ch;
+  margin-top: var(--space-lg);
+  font-size: var(--font-size-lg);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding: 12px var(--space-lg);
+  border-radius: var(--radius-full);
+  background: var(--color-capsule-background);
+  color: var(--color-capsule-text);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+}
+
+.cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.example {
+  --panel-tint: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  --panel-border: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.exampleHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--panel-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.exampleHeader span:first-child {
+  color: var(--color-text-primary);
+  font-weight: 650;
+}
+
+.prompt {
+  justify-self: end;
+  max-width: 32ch;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-md);
+  background: var(--panel-tint);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.reply {
+  display: grid;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 650;
+}
+
+.source img {
+  border-radius: var(--radius-sm);
+}
+
+.readings {
+  margin-top: var(--space-sm);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+
+.readings div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.readings div + div {
+  border-top: 1px solid var(--panel-border);
+}
+
+.readings dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.integrations {
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-4xl);
+}
+
+.intro {
+  max-width: 60ch;
+  margin-top: var(--space-sm);
+}
+
+.integrationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  list-style: none;
+}
+
+.integration {
+  padding: var(--space-lg);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.integration h3 {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-xl);
+}
+
+@media (max-width: 840px) {
+  .hero {
+    padding: calc(var(--header-height) + var(--space-2xl)) 0 var(--space-3xl);
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .example {
+    width: 100%;
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .example {
+    padding: var(--space-md);
+  }
+
+  .integrations {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .integrationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
