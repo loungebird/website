@@ -106,7 +106,7 @@ export default function Privacy() {
             legal rights.
           </p>
           <p>
-            Our MCP server and API run in the Netherlands. Hosting, analytics, diagnostics, and
+            Our MCP server and API run in Europe. Hosting, analytics, diagnostics, and
             email providers may process information in other countries, including the United States.
             For restricted transfers covered by our hosting agreement, the provider’s terms use
             standard contractual clauses and the UK Addendum where applicable. You can email us for
