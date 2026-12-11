@@ -37,9 +37,10 @@ export default function Privacy() {
             Loungebird’s Model Context Protocol (MCP) server works with clients such as ChatGPT and
             Claude. Your client can send a lounge ID and a date or time for an occupancy lookup. It
             can also send your airline membership tier and ticket cabin to check lounge eligibility.
-            We use the tier and cabin for that request and return the result to your client.
+            We use the tier and cabin only for that lookup and return the result to your client.
             Some clients also attach information such as language, approximate location, or
-            client-assigned identifiers. Our lookup tools ignore those additional fields.
+            client-assigned identifiers. Our lookup tools ignore those fields. The MCP server
+            excludes both the eligibility inputs and these extra fields from its logs and API requests.
           </p>
           <p>
             We cache shared lounge data briefly to answer repeat lookups. We also use technical logs
@@ -56,12 +57,7 @@ export default function Privacy() {
 
           <h2>Loungebird App</h2>
           <p>
-            The app authenticates automatically. Our API uses an app-generated installation
-            identifier and a public authentication key to verify requests and manage sessions. If you
-            enable features that use push notifications, we use a device delivery token to send
-            updates through the platform’s notification service. We remove inactive authentication
-            records and stale or invalid notification tokens. Autopilot uses your lounge and travel
-            preferences to suggest lounges.
+            Autopilot uses your lounge and travel preferences to suggest lounges.
           </p>
           <p>
             Our analytics provider receives app usage events, selected airline programme, tier and
