@@ -32,6 +32,18 @@ export default function Privacy() {
             personal data. This policy covers the app, website, and MCP server.
           </p>
 
+          <h2>Loungebird App</h2>
+          <p>
+            Autopilot uses your lounge and travel preferences to suggest lounges.
+          </p>
+          <p>
+            Our analytics provider receives app usage events, selected airline programme, tier and
+            cabin preferences, and a generated analytics identifier. Analytics can also include an
+            approximate region derived from the connection. On supported devices, our diagnostics
+            provider receives crash reports and performance data. We use this information to
+            understand feature use and fix problems.
+          </p>
+
           <h2>Loungebird MCP Server</h2>
           <p>
             Loungebird’s Model Context Protocol (MCP) server works with clients such as ChatGPT and
@@ -53,18 +65,6 @@ export default function Privacy() {
             You can stop future requests by removing Loungebird from your MCP client. The client
             handles your conversation and its retention under its own privacy policy. You can
             contact us about records held by Loungebird using the email address below.
-          </p>
-
-          <h2>Loungebird App</h2>
-          <p>
-            Autopilot uses your lounge and travel preferences to suggest lounges.
-          </p>
-          <p>
-            Our analytics provider receives app usage events, selected airline programme, tier and
-            cabin preferences, and a generated analytics identifier. Analytics can also include an
-            approximate region derived from the connection. On supported devices, our diagnostics
-            provider receives crash reports and performance data. We use this information to
-            understand feature use and fix problems.
           </p>
 
           <h2>Website</h2>
