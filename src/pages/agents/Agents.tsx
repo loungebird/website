@@ -77,7 +77,7 @@ export default function Agents() {
 
       <section id="integrations" className={styles.integrations} aria-labelledby="integrations-title">
         <div className="container">
-          <h2 id="integrations-title">Connect through MCP</h2>
+          <h2 id="integrations-title" className={styles.sectionTitle}>Connect through MCP</h2>
           <p className={styles.intro}>
             Model Context Protocol (MCP) gives AI assistants a way to look up Loungebird data.
             Setup guides are in development.
