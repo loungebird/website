@@ -36,7 +36,7 @@ export default function Header() {
             </a>
           )}
           <NavLink to="/agents" end className={styles.navLink}>
-            Agents
+            AI Agents
           </NavLink>
           <a
             href={links.appStore}
@@ -72,7 +72,7 @@ export default function Header() {
               </a>
             )}
             <NavLink to="/agents" end className={styles.mobileNavLink} onClick={closeMobileMenu}>
-              Agents
+              AI Agents
             </NavLink>
             <a
               href={links.appStore}
