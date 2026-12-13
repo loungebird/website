@@ -43,8 +43,10 @@
 
 .nav {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: var(--space-xl);
+  margin-inline-start: var(--space-xl);
 }
 
 .navLink {
@@ -62,6 +64,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  margin-inline-start: auto;
 }
 
 .actionButton {
