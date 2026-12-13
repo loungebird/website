@@ -58,24 +58,58 @@
   color: var(--color-primary);
 }
 
-.downloadButton {
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
   padding: var(--space-sm) var(--space-lg);
-  background: var(--color-primary);
-  color: var(--color-text-white);
   border-radius: var(--radius-full);
   font-weight: 500;
   font-size: var(--font-size-sm);
+  white-space: nowrap;
   transition:
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
 }
 
-.downloadButton:hover {
+.actionButton svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.actionButton:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
+.actionButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.agentsButton {
+  background: linear-gradient(115deg, var(--color-primary), #5148a6 56%, #3d60af);
+  color: var(--color-capsule-text);
+}
+
+.downloadButton {
+  background: var(--color-primary);
+  color: var(--color-text-white);
+}
+
 @media (prefers-color-scheme: dark) {
+  .agentsButton {
+    background: linear-gradient(115deg, var(--color-primary), #d3cbf7 56%, #b6d6f9);
+  }
+
   .downloadButton {
     color: var(--color-text-black);
   }
@@ -140,21 +174,11 @@
   color: var(--color-primary);
 }
 
-.mobileDownloadButton {
-  display: block;
-  margin-top: var(--space-md);
-  padding: var(--space-md);
-  background: var(--color-primary);
-  color: var(--color-text-white);
-  text-align: center;
-  border-radius: var(--radius-md);
-  font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .mobileDownloadButton {
-    color: var(--color-text-black);
-  }
+.mobileAction {
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-base);
 }
 
 @media (max-width: 768px) {
