@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { links } from "../config/links";
 import styles from "./Header.module.css";
@@ -35,6 +35,9 @@ export default function Header() {
               Features
             </a>
           )}
+          <NavLink to="/agents" end className={styles.navLink}>
+            Agents
+          </NavLink>
           <a
             href={links.appStore}
             target="_blank"
@@ -68,6 +71,9 @@ export default function Header() {
                 Features
               </a>
             )}
+            <NavLink to="/agents" end className={styles.mobileNavLink} onClick={closeMobileMenu}>
+              Agents
+            </NavLink>
             <a
               href={links.appStore}
               target="_blank"
