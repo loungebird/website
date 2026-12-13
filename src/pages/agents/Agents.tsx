@@ -15,7 +15,7 @@ const integrations = [
     provider: "claude",
     name: "Claude",
     description: "Look up lounge opening hours and compare how busy lounges are in Claude.",
-    href: "https://example.com/?integration=claude",
+    href: "https://claude.ai/directory/loungebird",
     mark: "/images/integrations/claude-spark.svg",
   },
 ];
@@ -130,7 +130,7 @@ export default function Agents() {
         <div className="container">
           <h2 id="integrations-title" className={styles.sectionTitle}>Connect your agent</h2>
           <p className={styles.intro}>
-            Choose an integration or connect directly with the MCP server URL. Integration links are placeholders for now.
+            Choose an integration or connect directly with the MCP server URL. The ChatGPT link is a placeholder for now.
           </p>
           <ul className={styles.integrationGrid}>
             {integrations.map(({ provider, name, description, href, mark, darkMark }) => (
