@@ -14,15 +14,6 @@
   gap: var(--space-3xl);
 }
 
-.eyebrow {
-  margin-bottom: var(--space-md);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .title {
   font-size: clamp(var(--font-size-4xl), 4vw, 3rem);
   font-weight: 700;
