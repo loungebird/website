@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { links } from "../config/links";
 import styles from "./Header.module.css";
@@ -19,8 +19,6 @@ const appStoreIcon = (
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,26 +40,19 @@ export default function Header() {
         </Link>
 
         <nav className={styles.nav}>
-          {isHome && (
-            <a href="/#features" className={styles.navLink}>
-              Features
-            </a>
-          )}
-          <div className={styles.navActions}>
-            <NavLink to="/agents" end className={`${styles.actionButton} ${styles.agentsButton}`}>
-              {agentsIcon}
-              AI Agents
-            </NavLink>
-            <a
-              href={links.appStore}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.actionButton} ${styles.downloadButton}`}
-            >
-              {appStoreIcon}
-              Download
-            </a>
-          </div>
+          <NavLink to="/agents" end className={`${styles.actionButton} ${styles.agentsButton}`}>
+            {agentsIcon}
+            AI Agents
+          </NavLink>
+          <a
+            href={links.appStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.actionButton} ${styles.downloadButton}`}
+          >
+            {appStoreIcon}
+            Download
+          </a>
         </nav>
 
         <button className={styles.mobileMenuButton} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
@@ -82,11 +73,6 @@ export default function Header() {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            {isHome && (
-              <a href="/#features" className={styles.mobileNavLink} onClick={closeMobileMenu}>
-                Features
-              </a>
-            )}
             <NavLink
               to="/agents"
               end
