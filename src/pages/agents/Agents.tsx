@@ -166,9 +166,7 @@ export default function Agents() {
             >
               <code ref={mcpUrlText}>{links.mcpServer}</code>
               <span className={styles.copyIcon} aria-hidden="true">⧉</span>
-              {urlCopied && (
-                <span className={styles.copyConfirmation} aria-hidden="true">✓ {copySuccess}</span>
-              )}
+              <span className={styles.copyConfirmation} aria-hidden="true">✓ {copySuccess}</span>
             </button>
             <p>Paste this URL into your agent’s MCP server settings.</p>
             <p className={urlCopied ? styles.copyStatusHidden : styles.copyStatus} role="status">
