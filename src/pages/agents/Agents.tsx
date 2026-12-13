@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { links } from "../../config/links";
+import AgentPreview from "./AgentPreview";
 import styles from "./Agents.module.css";
 
 const integrations = [
@@ -97,32 +98,7 @@ export default function Agents() {
             </a>
           </div>
 
-          <figure className={styles.example}>
-            <figcaption className={styles.exampleHeader}>
-              <span>Example conversation</span>
-              <span>Illustrative data</span>
-            </figcaption>
-            <p className={styles.prompt}>
-              Which Club lounge is quieter right now at Heathrow Terminal 5?
-            </p>
-            <div className={styles.reply}>
-              <div className={styles.source}>
-                <img src="/images/app-icon.png" width="28" height="28" alt="" />
-                <span>Loungebird MCP</span>
-              </div>
-              <p>North Club Lounge is quieter than South Club Lounge right now.</p>
-              <dl className={styles.readings}>
-                <div>
-                  <dt>North Club Lounge</dt>
-                  <dd>37% full</dd>
-                </div>
-                <div>
-                  <dt>South Club Lounge</dt>
-                  <dd>72% full</dd>
-                </div>
-              </dl>
-            </div>
-          </figure>
+          <AgentPreview />
         </div>
       </section>
 

@@ -1,0 +1,138 @@
+.preview {
+  --panel-tint: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  --panel-border: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 32rem;
+  padding: clamp(var(--space-md), 2vw, var(--space-lg));
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-sm);
+}
+
+.heading {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--panel-border);
+  font-weight: 600;
+}
+
+.prompt {
+  justify-self: end;
+  max-width: 37ch;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-md);
+  background: var(--panel-tint);
+  color: var(--color-text-primary);
+}
+
+.reply {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.reply h2,
+.reply h3 {
+  font-size: inherit;
+}
+
+.reply strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.forecast {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+
+.forecastHeader,
+.readingLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.forecastHeader {
+  flex-wrap: wrap;
+}
+
+.forecastSource,
+.readingLabel small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.times {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.times button {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+}
+
+.times button:hover,
+.times button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--panel-tint);
+}
+
+.times button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.readings {
+  display: grid;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.readingLabel strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 5px;
+  margin-top: var(--space-xs);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--panel-tint);
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-primary) 58%, var(--color-surface));
+  transition: width var(--transition-normal);
+}
+
+.readings li:first-child .fill {
+  background: var(--color-primary);
+}
+
+@media (pointer: coarse) {
+  .times button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

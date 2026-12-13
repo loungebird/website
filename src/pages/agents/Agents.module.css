@@ -61,87 +61,6 @@
   outline-offset: 4px;
 }
 
-.example {
-  --panel-tint: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
-  --panel-border: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
-
-  display: grid;
-  gap: var(--space-lg);
-  padding: var(--space-lg);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-}
-
-.exampleHeader {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-  padding-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--panel-border);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
-}
-
-.exampleHeader span:first-child {
-  color: var(--color-text-primary);
-  font-weight: 600;
-}
-
-.prompt {
-  justify-self: end;
-  max-width: 32ch;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-md);
-  background: var(--panel-tint);
-  color: var(--color-text-primary);
-  font-size: var(--font-size-sm);
-}
-
-.reply {
-  display: grid;
-  gap: var(--space-sm);
-  font-size: var(--font-size-sm);
-}
-
-.source {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  font-weight: 600;
-}
-
-.source img {
-  border-radius: var(--radius-sm);
-}
-
-.readings {
-  margin-top: var(--space-sm);
-  padding: 0 var(--space-md);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius-sm);
-}
-
-.readings div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding: var(--space-sm) 0;
-}
-
-.readings div + div {
-  border-top: 1px solid var(--panel-border);
-}
-
-.readings dd {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .integrations {
   padding-top: var(--space-3xl);
   padding-bottom: var(--space-4xl);
@@ -381,18 +300,9 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
   }
-
-  .example {
-    width: 100%;
-    max-width: 32rem;
-  }
 }
 
 @media (max-width: 640px) {
-  .example {
-    padding: var(--space-md);
-  }
-
   .integrations {
     padding-top: var(--space-2xl);
     padding-bottom: var(--space-3xl);
