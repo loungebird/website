@@ -14,6 +14,17 @@
   gap: var(--space-3xl);
 }
 
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
 .title {
   font-size: clamp(var(--font-size-4xl), 4vw, 3rem);
   font-weight: 700;

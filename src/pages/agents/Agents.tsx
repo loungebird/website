@@ -32,6 +32,7 @@ export default function Agents() {
       <section className={styles.hero} aria-labelledby="agents-title">
         <div className={`container ${styles.heroGrid}`}>
           <div>
+            <p className={styles.eyebrow}>Loungebird for Agents</p>
             <h1 id="agents-title" className={styles.title}>
               Lounge intelligence. Beyond the app.
             </h1>
