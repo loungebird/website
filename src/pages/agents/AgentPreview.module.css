@@ -1,13 +1,12 @@
 .preview {
   --panel-tint: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
   --panel-border: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
-  --panel-padding: clamp(var(--space-md), 2vw, var(--space-lg));
 
   display: grid;
-  gap: var(--space-md);
+  gap: 20px;
   width: 100%;
   max-width: 32rem;
-  padding: calc(var(--panel-padding) + var(--space-xs)) var(--panel-padding);
+  padding: clamp(var(--space-md), 2vw, var(--space-lg));
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -32,7 +31,7 @@
 
 .reply {
   display: grid;
-  gap: var(--space-sm);
+  gap: 12px;
 }
 
 .reply h2 {
