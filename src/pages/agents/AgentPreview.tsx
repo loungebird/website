@@ -15,7 +15,7 @@ export default function AgentPreview() {
 
   return (
     <figure className={styles.preview}>
-      <figcaption className={styles.heading}>Your Agent</figcaption>
+      <figcaption className={styles.heading}>AI Agent</figcaption>
       <p className={styles.prompt}>
         I’m on BA988 to Berlin tomorrow, keep me posted on which lounge to use.
       </p>
