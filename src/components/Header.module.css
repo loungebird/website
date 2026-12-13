@@ -70,6 +70,7 @@
   justify-content: center;
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-lg);
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
   font-weight: 500;
   font-size: var(--font-size-sm);
@@ -96,8 +97,9 @@
 }
 
 .agentsButton {
-  background: linear-gradient(115deg, var(--color-primary), #5148a6 56%, #3d60af);
-  color: var(--color-capsule-text);
+  border-color: color-mix(in srgb, var(--color-primary) 27%, transparent);
+  background: linear-gradient(115deg, #edf3ff, #ebe3fe 56%, #dceafc);
+  color: var(--color-text-primary);
 }
 
 .downloadButton {
@@ -107,7 +109,7 @@
 
 @media (prefers-color-scheme: dark) {
   .agentsButton {
-    background: linear-gradient(115deg, var(--color-primary), #d3cbf7 56%, #b6d6f9);
+    background: linear-gradient(115deg, #202a49, #332650 56%, #1d3350);
   }
 
   .downloadButton {
