@@ -1,22 +1,24 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { links } from "../../config/links";
 import styles from "./Agents.module.css";
 
 const integrations = [
   {
-    name: "OpenAI",
-    description: "Bring lounge data into a ChatGPT conversation or an agent you build with OpenAI.",
+    name: "ChatGPT",
+    description: "Ask about lounge occupancy and forecasts in ChatGPT.",
+    href: "https://example.com/?integration=chatgpt",
   },
   {
     name: "Claude",
-    description: "Give Claude lounge occupancy and opening hours to work with as you plan your trip.",
-  },
-  {
-    name: "Custom agents",
-    description: "Use the Loungebird MCP server as a data source in your own travel tools and workflows.",
+    description: "Look up lounge opening hours and compare how busy lounges are in Claude.",
+    href: "https://example.com/?integration=claude",
   },
 ];
 
 export default function Agents() {
+  const mcpUrlField = useRef<HTMLInputElement>(null);
+  const [copyStatus, setCopyStatus] = useState("");
+
   useEffect(() => {
     window.scrollTo(0, 0);
     const previousTitle = document.title;
@@ -26,6 +28,33 @@ export default function Agents() {
       document.title = previousTitle;
     };
   }, []);
+
+  async function copyMcpUrl(event: MouseEvent<HTMLButtonElement>) {
+    const button = event.currentTarget;
+
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(links.mcpServer);
+        setCopyStatus("URL copied.");
+        return;
+      } catch {
+        // Continue with the selectable field if the browser blocks clipboard access.
+      }
+    }
+
+    const field = mcpUrlField.current;
+    if (!field) return;
+
+    field.focus();
+    field.select();
+
+    if (document.execCommand("copy")) {
+      button.focus();
+      setCopyStatus("URL copied.");
+    } else {
+      setCopyStatus("URL selected. Copy it using your browser or keyboard.");
+    }
+  }
 
   return (
     <div className={styles.page}>
@@ -78,17 +107,40 @@ export default function Agents() {
         <div className="container">
           <h2 id="integrations-title" className={styles.sectionTitle}>Connect your agent</h2>
           <p className={styles.intro}>
-            Model Context Protocol (MCP) gives AI assistants a way to look up Loungebird data.
-            Setup guides are in development.
+            Choose an integration or connect directly with the MCP server URL. Integration links are placeholders for now.
           </p>
           <ul className={styles.integrationGrid}>
-            {integrations.map(({ name, description }) => (
-              <li className={styles.integration} key={name}>
-                <h3>{name}</h3>
-                <p>{description}</p>
+            {integrations.map(({ name, description, href }) => (
+              <li key={name}>
+                <a className={styles.integration} href={href} target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </li>
             ))}
           </ul>
+          <div className={styles.manualSetup}>
+            <h3 id="mcp-url-title">MCP server URL</h3>
+            <p>Paste this URL into your agent’s MCP server settings.</p>
+            <div className={styles.urlRow}>
+              <input
+                aria-labelledby="mcp-url-title"
+                className={styles.urlField}
+                ref={mcpUrlField}
+                type="url"
+                value={links.mcpServer}
+                readOnly
+                spellCheck={false}
+              />
+              <button className={styles.copyButton} type="button" onClick={copyMcpUrl}>
+                Copy URL
+              </button>
+            </div>
+            <p className={styles.copyStatus} role="status">{copyStatus}</p>
+          </div>
         </div>
       </section>
     </div>
