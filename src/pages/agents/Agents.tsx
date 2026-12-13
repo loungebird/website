@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { links } from "../../config/links";
 import styles from "./Agents.module.css";
 
@@ -21,7 +21,7 @@ const integrations = [
 ];
 
 export default function Agents() {
-  const mcpUrlField = useRef<HTMLInputElement>(null);
+  const mcpUrlText = useRef<HTMLElement>(null);
   const [copyStatus, setCopyStatus] = useState("");
 
   useEffect(() => {
@@ -34,27 +34,31 @@ export default function Agents() {
     };
   }, []);
 
-  async function copyMcpUrl(event: MouseEvent<HTMLButtonElement>) {
-    const button = event.currentTarget;
-
+  async function copyMcpUrl() {
     if (navigator.clipboard) {
       try {
         await navigator.clipboard.writeText(links.mcpServer);
         setCopyStatus("URL copied.");
         return;
       } catch {
-        // Continue with the selectable field if the browser blocks clipboard access.
+        // Fall back to copying the selected text on the HTTP preview.
       }
     }
 
-    const field = mcpUrlField.current;
-    if (!field) return;
+    const urlText = mcpUrlText.current;
+    const selection = window.getSelection();
+    if (!urlText || !selection) {
+      setCopyStatus("Copy the URL manually.");
+      return;
+    }
 
-    field.focus();
-    field.select();
+    const range = document.createRange();
+    range.selectNodeContents(urlText);
+    selection.removeAllRanges();
+    selection.addRange(range);
 
-    if (document.execCommand("copy")) {
-      button.focus();
+    if (document.execCommand?.("copy")) {
+      selection.removeAllRanges();
       setCopyStatus("URL copied.");
     } else {
       setCopyStatus("URL selected. Copy it using your browser or keyboard.");
@@ -138,22 +142,17 @@ export default function Agents() {
             ))}
           </ul>
           <div className={styles.manualSetup}>
-            <h3 id="mcp-url-title">MCP server URL</h3>
+            <h3>MCP server URL</h3>
+            <button
+              aria-label={`Copy ${links.mcpServer}`}
+              className={styles.urlBox}
+              type="button"
+              onClick={copyMcpUrl}
+            >
+              <code ref={mcpUrlText}>{links.mcpServer}</code>
+              <span className={styles.copyIcon} aria-hidden="true">⧉</span>
+            </button>
             <p>Paste this URL into your agent’s MCP server settings.</p>
-            <div className={styles.urlRow}>
-              <input
-                aria-labelledby="mcp-url-title"
-                className={styles.urlField}
-                ref={mcpUrlField}
-                type="url"
-                value={links.mcpServer}
-                readOnly
-                spellCheck={false}
-              />
-              <button className={styles.copyButton} type="button" onClick={copyMcpUrl}>
-                Copy URL
-              </button>
-            </div>
             <p className={styles.copyStatus} role="status">{copyStatus}</p>
           </div>
         </div>

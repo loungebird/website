@@ -228,50 +228,45 @@
   font-size: var(--font-size-xl);
 }
 
-.manualSetup h3 {
-  margin-bottom: var(--space-sm);
+.manualSetup {
+  margin-top: var(--space-2xl);
+  text-align: center;
 }
 
-.manualSetup {
-  margin-top: var(--space-md);
-  padding: var(--space-lg);
+.urlBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  max-width: 100%;
+  min-height: 48px;
+  margin: var(--space-md) 0 var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--setup-border);
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
-}
-
-.urlRow {
-  display: flex;
-  gap: var(--space-sm);
-  max-width: 34rem;
-  margin-top: var(--space-md);
-}
-
-.urlField {
-  flex: 1;
-  min-width: 0;
-  padding: 10px var(--space-md);
-  border: 1px solid var(--setup-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
   color: var(--color-text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.urlBox:hover {
+  border-color: var(--color-primary);
+}
+
+.urlBox code {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-base);
+  overflow-wrap: anywhere;
+  user-select: text;
 }
 
-.copyButton {
-  padding: 10px var(--space-md);
-  border-radius: var(--radius-sm);
-  background: var(--color-capsule-background);
-  color: var(--color-capsule-text);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  white-space: nowrap;
+.copyIcon {
+  flex: none;
+  font-size: var(--font-size-lg);
 }
 
 .integration:focus-visible,
-.urlField:focus-visible,
-.copyButton:focus-visible {
+.urlBox:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -309,9 +304,5 @@
 
   .integrationGrid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .urlRow {
-    flex-direction: column;
   }
 }
