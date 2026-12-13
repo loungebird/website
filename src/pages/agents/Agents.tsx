@@ -8,7 +8,7 @@ const integrations = [
     provider: "chatgpt",
     name: "ChatGPT",
     description: "Bring real-time lounge insights into your everyday conversations and travel planning. Powered by OpenAI.",
-    href: "https://example.com/?integration=chatgpt",
+    href: links.chatgptIntegration,
     mark: "/images/integrations/openai-blossom.svg",
     darkMark: "/images/integrations/openai-blossom-dark.svg",
   },
@@ -16,7 +16,7 @@ const integrations = [
     provider: "claude",
     name: "Claude",
     description: "Explore lounge insights, compare occupancy and make more informed travel decisions. Powered by Anthropic.",
-    href: "https://claude.ai/directory/loungebird",
+    href: links.claudeIntegration,
     mark: "/images/integrations/claude-spark.svg",
   },
 ];
