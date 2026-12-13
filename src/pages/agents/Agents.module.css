@@ -143,10 +143,17 @@
 }
 
 .integrations {
-  --setup-border: color-mix(in srgb, var(--color-primary) 23%, var(--color-surface));
-
   padding-top: var(--space-3xl);
   padding-bottom: var(--space-4xl);
+}
+
+.setupPanel {
+  --setup-border: color-mix(in srgb, var(--color-primary) 23%, var(--color-surface));
+  --setup-surface: color-mix(in srgb, var(--color-primary) 4%, var(--color-background));
+
+  padding: clamp(var(--space-md), 3vw, var(--space-xl));
+  border-radius: var(--radius-lg);
+  background: var(--setup-surface);
 }
 
 .sectionTitle {
@@ -155,8 +162,7 @@
 }
 
 .intro {
-  max-width: 60ch;
-  margin-top: var(--space-sm);
+  margin-top: var(--space-lg);
   font-size: var(--font-size-lg);
 }
 
@@ -164,7 +170,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
   list-style: none;
 }
 
@@ -194,7 +200,7 @@
 .integrationHeader {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 12px;
 }
 
 .integrationMark {
@@ -218,14 +224,9 @@
   height: 50px;
 }
 
-.integrationArrow {
-  margin-left: auto;
-  color: var(--color-text-secondary);
-}
-
-.integration h3,
-.manualSetup h3 {
+.integration h3 {
   font-size: var(--font-size-xl);
+  font-weight: 500;
 }
 
 .manualSetup {
@@ -233,20 +234,31 @@
   text-align: center;
 }
 
+.manualSetup h3 {
+  font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-3xl));
+}
+
+.manualSetup h3 + p {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-lg);
+}
+
 .urlBox {
+  --url-surface: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-md);
   max-width: 100%;
-  min-height: 48px;
-  margin: var(--space-md) 0 var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
+  min-height: 64px;
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
   overflow: hidden;
   border: 1px solid var(--setup-border);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+  background: var(--url-surface);
   color: var(--color-text-primary);
   transition: background-color var(--transition-normal), border-color var(--transition-fast);
 }
@@ -257,7 +269,7 @@
 }
 
 .urlBox[data-copied="true"] {
-  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  --url-surface: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
 }
 
 .urlBox code {
@@ -268,8 +280,32 @@
 }
 
 .copyIcon {
+  position: relative;
   flex: none;
-  font-size: var(--font-size-lg);
+  width: 16px;
+  height: 16px;
+}
+
+.copyIcon::before,
+.copyIcon::after {
+  position: absolute;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  content: "";
+}
+
+.copyIcon::before {
+  top: 0;
+  right: 0;
+}
+
+.copyIcon::after {
+  bottom: 0;
+  left: 0;
+  background: var(--url-surface);
 }
 
 .urlBox :is(code, .copyIcon, .copyConfirmation) {
@@ -324,6 +360,16 @@
   clip-path: inset(50%);
 }
 
+@media (prefers-color-scheme: dark) {
+  .integration[data-provider="chatgpt"] .integrationMark {
+    background: var(--color-background-dark);
+  }
+
+  .integration[data-provider="claude"] .integrationMark {
+    background: #1c1c1e;
+  }
+}
+
 @media (max-width: 840px) {
   .hero {
     padding: calc(var(--header-height) + var(--space-2xl)) 0 var(--space-3xl);
@@ -352,5 +398,9 @@
 
   .integrationGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .urlBox {
+    padding-inline: var(--space-md);
   }
 }

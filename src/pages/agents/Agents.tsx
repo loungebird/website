@@ -6,7 +6,7 @@ const integrations = [
   {
     provider: "chatgpt",
     name: "ChatGPT",
-    description: "Ask about lounge occupancy and forecasts in ChatGPT.",
+    description: "Explore lounge insights in your ChatGPT conversations.",
     href: "https://example.com/?integration=chatgpt",
     mark: "/images/integrations/openai-blossom.svg",
     darkMark: "/images/integrations/openai-blossom-dark.svg",
@@ -14,7 +14,7 @@ const integrations = [
   {
     provider: "claude",
     name: "Claude",
-    description: "Look up lounge opening hours and compare how busy lounges are in Claude.",
+    description: "Bring lounge insights into your conversations with Claude.",
     href: "https://claude.ai/directory/loungebird",
     mark: "/images/integrations/claude-spark.svg",
   },
@@ -128,50 +128,51 @@ export default function Agents() {
 
       <section id="integrations" className={styles.integrations} aria-labelledby="integrations-title">
         <div className="container">
-          <h2 id="integrations-title" className={styles.sectionTitle}>Connect your agent</h2>
-          <p className={styles.intro}>
-            Choose an integration or connect directly with the MCP server URL. The ChatGPT link is a placeholder for now.
-          </p>
-          <ul className={styles.integrationGrid}>
-            {integrations.map(({ provider, name, description, href, mark, darkMark }) => (
-              <li key={provider}>
-                <a
-                  className={styles.integration}
-                  data-provider={provider}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <div className={styles.integrationHeader}>
-                    <picture className={styles.integrationMark}>
-                      {darkMark && <source media="(prefers-color-scheme: dark)" srcSet={darkMark} />}
-                      <img src={mark} width="26" height="26" alt="" />
-                    </picture>
-                    <h3>{name}</h3>
-                    <span className={styles.integrationArrow} aria-hidden="true">↗</span>
-                  </div>
-                  <p>{description}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className={styles.manualSetup}>
-            <h3>MCP server URL</h3>
-            <button
-              aria-label={`Copy ${links.mcpServer}`}
-              className={styles.urlBox}
-              data-copied={urlCopied}
-              type="button"
-              onClick={copyMcpUrl}
-            >
-              <code ref={mcpUrlText}>{links.mcpServer}</code>
-              <span className={styles.copyIcon} aria-hidden="true">⧉</span>
-              <span className={styles.copyConfirmation} aria-hidden="true">✓ {copySuccess}</span>
-            </button>
-            <p>Paste this URL into your agent’s MCP server settings.</p>
-            <p className={urlCopied ? styles.copyStatusHidden : styles.copyStatus} role="status">
-              {copyStatus}
+          <div className={styles.setupPanel}>
+            <h2 id="integrations-title" className={styles.sectionTitle}>Make the connection.</h2>
+            <p className={styles.intro}>
+              Bring Loungebird to your favourite AI assistant, or connect directly to your own tools and agents with MCP.
             </p>
+            <ul className={styles.integrationGrid}>
+              {integrations.map(({ provider, name, description, href, mark, darkMark }) => (
+                <li key={provider}>
+                  <a
+                    className={styles.integration}
+                    data-provider={provider}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div className={styles.integrationHeader}>
+                      <picture className={styles.integrationMark}>
+                        {darkMark && <source media="(prefers-color-scheme: dark)" srcSet={darkMark} />}
+                        <img src={mark} width="32" height="32" alt="" />
+                      </picture>
+                      <h3>{name}</h3>
+                    </div>
+                    <p>{description}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.manualSetup}>
+              <h3>Building something of your own?</h3>
+              <p>Connect any compatible agent or application using the Loungebird MCP server.</p>
+              <button
+                aria-label={`Copy ${links.mcpServer}`}
+                className={styles.urlBox}
+                data-copied={urlCopied}
+                type="button"
+                onClick={copyMcpUrl}
+              >
+                <code ref={mcpUrlText}>{links.mcpServer}</code>
+                <span className={styles.copyIcon} aria-hidden="true" />
+                <span className={styles.copyConfirmation} aria-hidden="true">✓ {copySuccess}</span>
+              </button>
+              <p className={urlCopied ? styles.copyStatusHidden : styles.copyStatus} role="status">
+                {copyStatus}
+              </p>
+            </div>
           </div>
         </div>
       </section>
