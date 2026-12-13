@@ -105,7 +105,7 @@ export default function Agents() {
       <section id="integrations" className={styles.integrations} aria-labelledby="integrations-title">
         <div className="container">
           <div className={styles.setupPanel}>
-            <h2 id="integrations-title" className={styles.sectionTitle}>Make the connection.</h2>
+            <h2 id="integrations-title" className={styles.sectionTitle}>Connect your agent</h2>
             <p className={styles.intro}>
               Bring Loungebird to your favourite AI assistant, or connect directly to your own tools and agents with MCP.
             </p>
