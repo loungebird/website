@@ -20,9 +20,13 @@ const integrations = [
   },
 ];
 
+const copySuccess = "URL copied";
+
 export default function Agents() {
   const mcpUrlText = useRef<HTMLElement>(null);
+  const copyResetTimer = useRef<number | undefined>(undefined);
   const [copyStatus, setCopyStatus] = useState("");
+  const urlCopied = copyStatus === copySuccess;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -30,15 +34,25 @@ export default function Agents() {
     document.title = "Loungebird for Agents";
 
     return () => {
+      window.clearTimeout(copyResetTimer.current);
       document.title = previousTitle;
     };
   }, []);
+
+  function showCopyStatus(status: string) {
+    window.clearTimeout(copyResetTimer.current);
+    setCopyStatus(status);
+
+    if (status === copySuccess) {
+      copyResetTimer.current = window.setTimeout(() => setCopyStatus(""), 2000);
+    }
+  }
 
   async function copyMcpUrl() {
     if (navigator.clipboard) {
       try {
         await navigator.clipboard.writeText(links.mcpServer);
-        setCopyStatus("URL copied.");
+        showCopyStatus(copySuccess);
         return;
       } catch {
         // Fall back to copying the selected text on the HTTP preview.
@@ -48,7 +62,7 @@ export default function Agents() {
     const urlText = mcpUrlText.current;
     const selection = window.getSelection();
     if (!urlText || !selection) {
-      setCopyStatus("Copy the URL manually.");
+      showCopyStatus("Copy the URL manually.");
       return;
     }
 
@@ -59,9 +73,9 @@ export default function Agents() {
 
     if (document.execCommand?.("copy")) {
       selection.removeAllRanges();
-      setCopyStatus("URL copied.");
+      showCopyStatus(copySuccess);
     } else {
-      setCopyStatus("URL selected. Copy it using your browser or keyboard.");
+      showCopyStatus("URL selected. Copy it using your browser or keyboard.");
     }
   }
 
@@ -146,14 +160,20 @@ export default function Agents() {
             <button
               aria-label={`Copy ${links.mcpServer}`}
               className={styles.urlBox}
+              data-copied={urlCopied}
               type="button"
               onClick={copyMcpUrl}
             >
               <code ref={mcpUrlText}>{links.mcpServer}</code>
               <span className={styles.copyIcon} aria-hidden="true">⧉</span>
+              {urlCopied && (
+                <span className={styles.copyConfirmation} aria-hidden="true">✓ {copySuccess}</span>
+              )}
             </button>
             <p>Paste this URL into your agent’s MCP server settings.</p>
-            <p className={styles.copyStatus} role="status">{copyStatus}</p>
+            <p className={urlCopied ? styles.copyStatusHidden : styles.copyStatus} role="status">
+              {copyStatus}
+            </p>
           </div>
         </div>
       </section>

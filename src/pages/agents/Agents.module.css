@@ -234,6 +234,7 @@
 }
 
 .urlBox {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -249,7 +250,8 @@
   transition: border-color var(--transition-fast);
 }
 
-.urlBox:hover {
+.urlBox:hover,
+.urlBox[data-copied="true"] {
   border-color: var(--color-primary);
 }
 
@@ -265,6 +267,20 @@
   font-size: var(--font-size-lg);
 }
 
+.urlBox[data-copied="true"] :is(code, .copyIcon) {
+  opacity: 0;
+}
+
+.copyConfirmation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  pointer-events: none;
+}
+
 .integration:focus-visible,
 .urlBox:focus-visible {
   outline: 2px solid var(--color-primary);
@@ -274,6 +290,14 @@
 .copyStatus:not(:empty) {
   margin-top: var(--space-sm);
   font-size: var(--font-size-sm);
+}
+
+.copyStatusHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 @media (max-width: 840px) {
