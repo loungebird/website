@@ -4,14 +4,19 @@ import styles from "./Agents.module.css";
 
 const integrations = [
   {
+    provider: "chatgpt",
     name: "ChatGPT",
     description: "Ask about lounge occupancy and forecasts in ChatGPT.",
     href: "https://example.com/?integration=chatgpt",
+    mark: "/images/integrations/openai-blossom.svg",
+    darkMark: "/images/integrations/openai-blossom-dark.svg",
   },
   {
+    provider: "claude",
     name: "Claude",
     description: "Look up lounge opening hours and compare how busy lounges are in Claude.",
     href: "https://example.com/?integration=claude",
+    mark: "/images/integrations/claude-spark.svg",
   },
 ];
 
@@ -110,14 +115,24 @@ export default function Agents() {
             Choose an integration or connect directly with the MCP server URL. Integration links are placeholders for now.
           </p>
           <ul className={styles.integrationGrid}>
-            {integrations.map(({ name, description, href }) => (
-              <li key={name}>
-                <a className={styles.integration} href={href} target="_blank" rel="noopener noreferrer">
-                  <div>
+            {integrations.map(({ provider, name, description, href, mark, darkMark }) => (
+              <li key={provider}>
+                <a
+                  className={styles.integration}
+                  data-provider={provider}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className={styles.integrationHeader}>
+                    <picture className={styles.integrationMark}>
+                      {darkMark && <source media="(prefers-color-scheme: dark)" srcSet={darkMark} />}
+                      <img src={mark} width="26" height="26" alt="" />
+                    </picture>
                     <h3>{name}</h3>
-                    <p>{description}</p>
+                    <span className={styles.integrationArrow} aria-hidden="true">↗</span>
                   </div>
-                  <span aria-hidden="true">↗</span>
+                  <p>{description}</p>
                 </a>
               </li>
             ))}
