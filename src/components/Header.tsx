@@ -10,9 +10,9 @@ const agentsIcon = (
   </svg>
 );
 
-const downloadIcon = (
+const appStoreIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 3v11m-4-4 4 4 4-4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" />
+    <path d="m5.5 19.5 8.9-15.5m-4.8 0 8.9 15.5M3.5 15h17" />
   </svg>
 );
 
@@ -58,7 +58,7 @@ export default function Header() {
               rel="noopener noreferrer"
               className={`${styles.actionButton} ${styles.downloadButton}`}
             >
-              {downloadIcon}
+              {appStoreIcon}
               Download
             </a>
           </div>
@@ -103,7 +103,7 @@ export default function Header() {
               className={`${styles.actionButton} ${styles.downloadButton} ${styles.mobileAction}`}
               onClick={closeMobileMenu}
             >
-              {downloadIcon}
+              {appStoreIcon}
               Download on the App Store
             </a>
           </motion.nav>
