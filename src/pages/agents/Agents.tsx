@@ -6,7 +6,7 @@ const integrations = [
   {
     provider: "chatgpt",
     name: "ChatGPT",
-    description: "Explore lounge insights in your ChatGPT conversations.",
+    description: "Bring real-time lounge insights into your everyday conversations and travel planning. Powered by OpenAI.",
     href: "https://example.com/?integration=chatgpt",
     mark: "/images/integrations/openai-blossom.svg",
     darkMark: "/images/integrations/openai-blossom-dark.svg",
@@ -14,7 +14,7 @@ const integrations = [
   {
     provider: "claude",
     name: "Claude",
-    description: "Bring lounge insights into your conversations with Claude.",
+    description: "Explore lounge insights, compare occupancy and make more informed travel decisions. Powered by Anthropic.",
     href: "https://claude.ai/directory/loungebird",
     mark: "/images/integrations/claude-spark.svg",
   },
