@@ -33,12 +33,11 @@ export default function Agents() {
         <div className={`container ${styles.heroGrid}`}>
           <div>
             <h1 id="agents-title" className={styles.title}>
-              Heathrow lounge data, just a question away.
+              Lounge intelligence. Beyond the app.
             </h1>
             <p className={styles.lead}>
-              The Loungebird MCP server brings London Heathrow Terminal 5 lounge data into
-              conversations and workflows. Check how busy a lounge is now, look up its opening
-              hours or see how busy it’s expected to be later.
+              Explore Loungebird in a whole new way. Connect AI assistants and custom agents to
+              live lounge occupancy, intelligent forecasts and more with the Loungebird MCP server.
             </p>
             <a className={styles.cta} href="#integrations">
               Explore integrations <span aria-hidden="true">↓</span>
