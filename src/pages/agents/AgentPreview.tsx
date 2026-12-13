@@ -21,7 +21,6 @@ export default function AgentPreview() {
       </p>
 
       <div className={styles.reply}>
-        <h2>Your pre-flight update</h2>
         <p>
           For your <strong>15:10 flight to Berlin</strong>, I’d head to{" "}
           <strong>Galleries Club South around 13:30</strong>. It’s forecast to be slightly
@@ -31,7 +30,7 @@ export default function AgentPreview() {
         <div className={styles.forecast}>
           <div className={styles.forecastHeader}>
             <div>
-              <h3>Forecast occupancy</h3>
+              <h2>Forecast occupancy</h2>
               <p className={styles.forecastSource}>Loungebird MCP · Example forecast</p>
             </div>
             <div className={styles.times} role="group" aria-label="Lounge visit time in GMT">
