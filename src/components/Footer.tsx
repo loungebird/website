@@ -24,7 +24,7 @@ export default function Footer() {
                 Features
               </a>
               <Link to="/agents" className={styles.link}>
-                AI Agents
+                Loungebird for Agents
               </Link>
               <a href={links.appStore} target="_blank" rel="noopener noreferrer" className={styles.link}>
                 Download
