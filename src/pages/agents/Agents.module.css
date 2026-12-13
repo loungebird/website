@@ -157,12 +157,12 @@
 }
 
 .sectionTitle {
-  font-size: clamp(var(--font-size-3xl), 4vw, 3rem);
+  font-size: clamp(1.75rem, 3vw, var(--font-size-4xl));
   font-weight: 700;
 }
 
 .intro {
-  margin-top: var(--space-lg);
+  margin-top: 12px;
   font-size: var(--font-size-lg);
 }
 
