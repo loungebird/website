@@ -29,6 +29,9 @@ export default function Footer() {
               <a href={links.appStore} target="_blank" rel="noopener noreferrer" className={styles.link}>
                 Download
               </a>
+              <a href={links.systemStatus} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                System Status
+              </a>
             </div>
 
             <div className={styles.linkGroup}>
