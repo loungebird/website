@@ -23,6 +23,13 @@
   font-size: var(--font-size-sm);
 }
 
+@media (width > 840px) {
+  .preview {
+    gap: var(--space-md);
+    padding-block-start: clamp(var(--space-md), 1.65vw, var(--space-lg));
+  }
+}
+
 .heading {
   display: flex;
   align-items: center;
