@@ -15,7 +15,10 @@ export default function AgentPreview() {
 
   return (
     <figure className={styles.preview}>
-      <figcaption className={styles.heading}>AI Agent</figcaption>
+      <figcaption className={styles.heading}>
+        <img src="/images/app-icon.png" width="20" height="20" alt="" />
+        Example conversation
+      </figcaption>
       <p className={styles.prompt}>
         I’m on BA988 to Berlin tomorrow, keep me posted on which lounge to use.
       </p>
@@ -29,10 +32,7 @@ export default function AgentPreview() {
 
         <div className={styles.forecast}>
           <div className={styles.forecastHeader}>
-            <div>
-              <h2>Forecast occupancy</h2>
-              <p className={styles.forecastSource}>Loungebird MCP · Example forecast</p>
-            </div>
+            <h2>Forecast occupancy</h2>
             <div className={styles.times} role="group" aria-label="Lounge visit time in GMT">
               {forecastTimes.map((time) => (
                 <button
@@ -48,17 +48,25 @@ export default function AgentPreview() {
           </div>
 
           <ul className={styles.readings} aria-label="Forecast percentage full by lounge" aria-live="polite" aria-atomic="true">
-            {lounges.map(({ name, terminal, occupancy }) => (
-              <li key={name}>
-                <div className={styles.readingLabel}>
-                  <span>{name} <small>· {terminal}</small></span>
-                  <strong>{occupancy[forecastTime]}%</strong>
-                </div>
-                <div className={styles.track} aria-hidden="true">
-                  <div className={styles.fill} style={{ width: `${occupancy[forecastTime]}%` }} />
-                </div>
-              </li>
-            ))}
+            {lounges.map(({ name, terminal, occupancy }) => {
+              const percentage = occupancy[forecastTime];
+
+              return (
+                <li key={name}>
+                  <div className={styles.readingLabel}>
+                    <span>{name} <small>{terminal}</small></span>
+                    <strong>{percentage}%</strong>
+                  </div>
+                  <div className={styles.track} aria-hidden="true">
+                    <div
+                      className={styles.fill}
+                      data-busy={percentage >= 60}
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
