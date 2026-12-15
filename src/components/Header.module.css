@@ -44,38 +44,62 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--space-xl);
+  gap: var(--space-sm);
 }
 
-.navLink {
-  font-size: var(--font-size-base);
-  color: var(--color-text-secondary);
-  transition: color var(--transition-fast);
-  font-weight: 500;
-}
-
-.navLink:hover {
-  color: var(--color-primary);
-}
-
-.downloadButton {
-  padding: var(--space-sm) var(--space-lg);
-  background: var(--color-primary);
-  color: var(--color-text-white);
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 20px;
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
   font-weight: 500;
   font-size: var(--font-size-sm);
+  white-space: nowrap;
   transition:
-    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
     box-shadow var(--transition-fast);
 }
 
-.downloadButton:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+.actionButton svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.agentsButton {
+  border-color: color-mix(in srgb, var(--color-primary) 27%, transparent);
+  background: linear-gradient(115deg, #edf3ff, #ebe3fe 56%, #dceafc);
+  color: var(--color-text-primary);
+}
+
+.agentsButton:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.downloadButton {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.downloadButton:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--color-primary) 86%, currentColor);
 }
 
 @media (prefers-color-scheme: dark) {
+  .agentsButton {
+    background: linear-gradient(115deg, #202a49, #332650 56%, #1d3350);
+  }
+
   .downloadButton {
     color: var(--color-text-black);
   }
@@ -126,35 +150,11 @@
   padding: 0 var(--space-lg) var(--space-lg);
 }
 
-.mobileNavLink {
-  display: block;
-  padding: var(--space-md);
-  font-size: var(--font-size-lg);
-  color: var(--color-text-secondary);
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
-}
-
-.mobileNavLink:hover {
-  background: var(--color-background);
-  color: var(--color-primary);
-}
-
-.mobileDownloadButton {
-  display: block;
-  margin-top: var(--space-md);
-  padding: var(--space-md);
-  background: var(--color-primary);
-  color: var(--color-text-white);
-  text-align: center;
-  border-radius: var(--radius-md);
-  font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .mobileDownloadButton {
-    color: var(--color-text-black);
-  }
+.mobileAction {
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-base);
 }
 
 @media (max-width: 768px) {

@@ -23,6 +23,9 @@ export default function Footer() {
               <a href="/#features" className={styles.link}>
                 Features
               </a>
+              <Link to="/agents" className={styles.link}>
+                AI Agents
+              </Link>
               <a href={links.appStore} target="_blank" rel="noopener noreferrer" className={styles.link}>
                 Download
               </a>
