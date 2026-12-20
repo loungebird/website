@@ -5,14 +5,30 @@
   right: 0;
   z-index: var(--z-sticky);
   padding: var(--space-md) 0;
-  transition: all var(--transition-normal);
 }
 
-.header.scrolled {
-  background: var(--color-header-scrolled);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--color-background);
   box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+@supports ((-webkit-backdrop-filter: blur(20px)) or (backdrop-filter: blur(20px))) {
+  .header::before {
+    background: var(--color-header-scrolled);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+}
+
+.header.scrolled::before {
+  opacity: 1;
 }
 
 .container {
